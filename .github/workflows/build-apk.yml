@@ -31,11 +31,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      # 4. Android SDK
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # 4. Android SDK — ubuntu-latest already has the SDK at $ANDROID_SDK_ROOT.
+      #    We only install the specific build-tools and platform we need via
+      #    sdkmanager directly, avoiding the broken 'tools' package lookup.
+      - name: Install Android SDK components
+        run: |
+          # Accept all licenses non-interactively
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0"
 
-      # 5. Install dependencies
+      # 5. Install Node dependencies
       - name: Install dependencies
         run: npm ci
 
@@ -47,21 +55,26 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # 8. Build / generate static output
+      # 8. Generate static Nuxt output (SPA mode for Capacitor)
       - name: Build Nuxt (generate static)
         run: npm run generate
 
-      # 9. Capacitor sync
+      # 9. Capacitor sync — copies .output/public into android/app/src/main/assets/public
       - name: Sync Capacitor
         run: npx cap sync android
 
-      # 10. Build Android debug APK
-      - name: Build Android debug APK
-        run: cd android && ./gradlew assembleDebug --no-daemon
-        env:
-          GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2'
+      # 10. Make gradlew executable (git may strip the execute bit)
+      - name: Set Gradle wrapper permissions
+        run: chmod +x android/gradlew
 
-      # 11. Upload APK artifact
+      # 11. Build Android debug APK
+      - name: Build Android debug APK
+        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+          GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs=-Xmx2g'
+
+      # 12. Upload APK artifact (downloadable from the Actions run page)
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
