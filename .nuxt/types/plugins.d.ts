@@ -17,7 +17,8 @@ type NuxtAppInjections =
   InjectionType<typeof import("../../node_modules/nuxt/dist/pages/runtime/plugins/prefetch.client.js")> &
   InjectionType<typeof import("../../plugins/container.client")> &
   InjectionType<typeof import("../../plugins/primevue")> &
-  InjectionType<typeof import("../../plugins/sqlite-web.client")>
+  InjectionType<typeof import("../../plugins/sqlite-web.client")> &
+  InjectionType<typeof import("../../node_modules/nuxt/dist/pages/runtime/plugins/prerender.server.js")>
 
 declare module '#app' {
   interface NuxtApp extends NuxtAppInjections { }

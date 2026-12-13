@@ -1,0 +1,1 @@
+import{aT as u,aU as o,n as s}from"#entry";import{u as n}from"./eJet-Vcd.js";const d=u(async a=>{let e,i;if(["/login","/"].includes(a.path))return;const t=n();if(t.isAuthenticated||([e,i]=o(()=>t.initialize()),await e,i()),!t.isAuthenticated)return s("/login")});export{d as default};

@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.restaurant.pos',
   appName: 'Restaurant POS',
   webDir: '.output/public',
-  bundledWebRuntime: false,
   android: {
     allowMixedContent: false,
     captureInput: true,

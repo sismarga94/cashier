@@ -59,9 +59,13 @@ jobs:
       - name: Build Nuxt (generate static)
         run: npm run generate
 
-      # 9. Capacitor sync — copies .output/public into android/app/src/main/assets/public
-      - name: Sync Capacitor
-        run: ./node_modules/.bin/cap sync android
+      # 9. Add android platform if not already present, then sync web assets
+      - name: Add and sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            ./node_modules/.bin/cap add android
+          fi
+          ./node_modules/.bin/cap sync android
 
       # 10. Make gradlew executable (git may strip the execute bit)
       - name: Set Gradle wrapper permissions

@@ -1,1 +1,28 @@
+# Dependencies
 node_modules
+
+# Nuxt build output
+.nuxt
+.output
+.nitro
+
+# Test coverage
+coverage
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Android build output — keep the project, exclude compiled artifacts
+android/.gradle
+android/app/build
+android/build
+android/local.properties
+
+# Capacitor syncs web assets on every build — exclude to keep repo lean
+android/app/src/main/assets/public
