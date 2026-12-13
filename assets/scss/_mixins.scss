@@ -1,0 +1,123 @@
+// ============================================================
+// Mixins — Restaurant POS
+// Self-contained: imports its own variable dependency so it
+// can be @use'd from both main.scss and SFC <style> blocks.
+// ============================================================
+@use 'variables' as *;
+
+// --- Responsive breakpoints ---
+@mixin sm {
+  @media (width >= #{$bp-sm}) { @content; }
+}
+
+@mixin md {
+  @media (width >= #{$bp-md}) { @content; }
+}
+
+@mixin lg {
+  @media (width >= #{$bp-lg}) { @content; }
+}
+
+@mixin xl {
+  @media (width >= #{$bp-xl}) { @content; }
+}
+
+@mixin max-sm {
+  @media (width < #{$bp-sm}) { @content; }
+}
+
+@mixin max-md {
+  @media (width < #{$bp-md}) { @content; }
+}
+
+@mixin max-lg {
+  @media (width < #{$bp-lg}) { @content; }
+}
+
+// --- Flexbox helpers ---
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+// --- Touch target ---
+@mixin touch-target {
+  min-height: $touch-target-min;
+  min-width: $touch-target-min;
+}
+
+// --- Text truncation ---
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// --- Visually hidden (accessible) ---
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// --- Focus ring ---
+@mixin focus-ring {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// --- Card surface ---
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// --- Scrollbar styling ---
+@mixin custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: $color-border $color-bg;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-bg;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-border-strong;
+    border-radius: $radius-full;
+  }
+}
+
+// --- Container query context ---
+@mixin container($name: null) {
+  @if $name {
+    container: #{$name} / inline-size;
+  } @else {
+    container-type: inline-size;
+  }
+}

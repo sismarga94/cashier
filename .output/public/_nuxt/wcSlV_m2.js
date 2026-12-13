@@ -1,0 +1,1 @@
+import{h as i,i as a,o as _,j as r,n,k as c}from"#entry";import{u as p}from"./eJet-Vcd.js";const f=i({__name:"index",async setup(u){let t,e;const o=p();return[t,e]=a(()=>o.initialize()),await t,e(),o.isAuthenticated?([t,e]=a(()=>n("/dashboard")),await t,e()):([t,e]=a(()=>n("/login")),await t,e()),(m,h)=>{const s=c;return _(),r(s)}}});export{f as default};
