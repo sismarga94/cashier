@@ -101,7 +101,7 @@
       </header>
 
       <!-- Page content -->
-      <main class="page-content" id="main-content" tabindex="-1">
+      <main id="main-content" class="page-content" tabindex="-1">
         <slot />
       </main>
     </div>

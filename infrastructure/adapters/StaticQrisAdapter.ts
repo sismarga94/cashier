@@ -16,7 +16,6 @@ import type {
   ExternalPaymentRequest,
   ExternalPaymentResult,
 } from '~/domain/interfaces/index'
-import { BusinessRuleError } from '~/domain/errors/DomainErrors'
 
 export class StaticQrisAdapter implements IQrisPaymentAdapter {
   readonly providerName = 'QRIS Static'
@@ -50,7 +49,7 @@ export class StaticQrisAdapter implements IQrisPaymentAdapter {
     return 'pending'
   }
 
-  async confirmManually(referenceNumber: string, confirmedBy: string): Promise<ExternalPaymentResult> {
+  async confirmManually(referenceNumber: string, _confirmedBy: string): Promise<ExternalPaymentResult> {
     return {
       success:              true,
       providerTransactionId: `STATIC-${referenceNumber}`,

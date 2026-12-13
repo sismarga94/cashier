@@ -98,8 +98,7 @@ describe('MigrationRunner', () => {
   it('applies all pending migrations from version 0', async () => {
     const runner = new MigrationRunner(db)
     // Monkey-patch migrations for test
-    ;(runner as unknown as { migrations?: Migration[] })
-    Object.defineProperty(runner, 'migrations' , { get: () => testMigrations })
+    Object.defineProperty(runner, 'migrations', { get: () => testMigrations })
 
     // Use the runner directly with our test migrations
     for (const m of testMigrations) {

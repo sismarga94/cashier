@@ -4,7 +4,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import { BaseRepository } from './BaseRepository'
 import type { User } from '~/domain/entities/User'
-import type { IDatabaseAdapter, PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
+import type { PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 import { ConflictError, NotFoundError } from '~/domain/errors/DomainErrors'
 
 interface DbUser {

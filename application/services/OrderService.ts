@@ -10,8 +10,6 @@
 //   4. completeOrder() (called by PaymentService after payment)
 //   5. cancelOrder()           — optional, before payment
 // ============================================================
-import { v4 as uuidv4 } from 'uuid'
-import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 import type { OrderRepository } from '~/infrastructure/repositories/OrderRepository'
 import type { OrderItemRepository } from '~/infrastructure/repositories/OrderItemRepository'
 import type { ProductRepository } from '~/infrastructure/repositories/ProductRepository'
@@ -106,7 +104,7 @@ export class OrderService {
     return { order: updatedOrder, item }
   }
 
-  async updateItem(dto: UpdateOrderItemDto, actorId?: string): Promise<Order> {
+  async updateItem(dto: UpdateOrderItemDto, _actorId?: string): Promise<Order> {
     const item = await this.itemRepo.findById(dto.itemId)
     if (!item) throw new NotFoundError('OrderItem', dto.itemId)
 
@@ -127,7 +125,7 @@ export class OrderService {
     return this.recalcTotals(order)
   }
 
-  async removeItem(itemId: string, actorId?: string): Promise<Order> {
+  async removeItem(itemId: string, _actorId?: string): Promise<Order> {
     const item = await this.itemRepo.findById(itemId)
     if (!item) throw new NotFoundError('OrderItem', itemId)
 

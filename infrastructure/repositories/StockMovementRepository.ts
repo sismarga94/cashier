@@ -4,7 +4,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import { BaseRepository } from './BaseRepository'
 import type { StockMovement, StockMovementType } from '~/domain/entities/Inventory'
-import type { IDatabaseAdapter, PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
+import type { PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 
 interface DbMovement {
   id: string

@@ -10,7 +10,7 @@
 // implemented — repositories must only use the execute/query
 // helpers exposed here, which handle the most common patterns.
 // ============================================================
-import { openDB, IDBPDatabase } from 'idb'
+import { openDB, type IDBPDatabase } from 'idb'
 import type { IDatabaseAdapter, IQueryResult, ITransaction } from '~/domain/interfaces/index'
 import { DatabaseError } from '~/domain/errors/DomainErrors'
 

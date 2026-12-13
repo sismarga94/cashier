@@ -279,7 +279,7 @@ function openCreate() {
 }
 
 function resetForm() { clearErrors() }
-function clearErrors() { Object.keys(formErrors).forEach(k => delete formErrors[k]) }
+function clearErrors() { Object.keys(formErrors).forEach(k => { formErrors[k] = '' }) }
 
 async function submitForm() {
   clearErrors()

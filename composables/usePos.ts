@@ -11,8 +11,7 @@ import type { ReceiptService } from '~/application/services/ReceiptService'
 import type { ProductService } from '~/application/services/ProductService'
 import type { StoreService } from '~/application/services/StoreService'
 import type { Order, OrderItem, Payment } from '~/domain/entities/Order'
-import type { Product, ProductCategory } from '~/domain/entities/Inventory'
-import type { Store } from '~/domain/entities/Inventory'
+import type { Product, ProductCategory, Store } from '~/domain/entities/Inventory'
 import { useAuthStore } from '~/stores/authStore'
 import { DomainError } from '~/domain/errors/DomainErrors'
 
@@ -82,9 +81,6 @@ export function usePos() {
       activeStore.value = stores[0] ?? null
 
       // Load categories and products
-      categories.value = await productSvc().getAll(false).then(() => [])
-      const { CategoryService } = await import('~/application/services/CategoryService')
-      // Use service directly
       const catSvc = getServiceSync<import('~/application/services/CategoryService').CategoryService>(TOKENS.CategoryService)
       categories.value = await catSvc.getAll(true)
 

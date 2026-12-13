@@ -5,7 +5,6 @@
 // ============================================================
 import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 import type { SystemSetting } from '~/domain/entities/Order'
-import { DatabaseError } from '~/domain/errors/DomainErrors'
 
 export class SettingsService {
   private cache = new Map<string, string>()

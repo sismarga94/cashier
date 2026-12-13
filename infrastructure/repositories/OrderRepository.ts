@@ -4,8 +4,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import { BaseRepository } from './BaseRepository'
 import type { Order, OrderStatus, PaymentStatus, SyncStatus } from '~/domain/entities/Order'
-import type { IDatabaseAdapter, PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
-import { NotFoundError } from '~/domain/errors/DomainErrors'
+import type { PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 
 interface DbOrder {
   id: string

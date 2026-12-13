@@ -17,6 +17,7 @@ withDefaults(defineProps<{
 }>(), {
   icon: 'pi pi-inbox',
   title: 'No data found',
+  description: '',
 })
 </script>
 

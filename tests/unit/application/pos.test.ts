@@ -7,7 +7,6 @@ import { OrderRepository }       from '~/infrastructure/repositories/OrderReposi
 import { OrderItemRepository }   from '~/infrastructure/repositories/OrderItemRepository'
 import { PaymentRepository }     from '~/infrastructure/repositories/PaymentRepository'
 import { ProductRepository }     from '~/infrastructure/repositories/ProductRepository'
-import { CategoryRepository }    from '~/infrastructure/repositories/CategoryRepository'
 import { StoreRepository }       from '~/infrastructure/repositories/StoreRepository'
 import { StockMovementRepository } from '~/infrastructure/repositories/StockMovementRepository'
 import { AuditService }          from '~/application/services/AuditService'
@@ -17,7 +16,7 @@ import { PaymentService }        from '~/application/services/PaymentService'
 import { ReceiptService }        from '~/application/services/ReceiptService'
 import { StaticQrisAdapter }     from '~/infrastructure/adapters/StaticQrisAdapter'
 import { NotFoundError, ValidationError, BusinessRuleError } from '~/domain/errors/DomainErrors'
-import type { Order, Payment } from '~/domain/entities/Order'
+import type { Order } from '~/domain/entities/Order'
 
 // ── Seed helpers ──────────────────────────────────────────────
 
@@ -55,7 +54,6 @@ function makeServices(db: InMemoryAdapter) {
   const itemRepo     = new OrderItemRepository(db)
   const paymentRepo  = new PaymentRepository(db)
   const productRepo  = new ProductRepository(db)
-  const categoryRepo = new CategoryRepository(db)
   const storeRepo    = new StoreRepository(db)
   const stockMovRepo = new StockMovementRepository(db)
   const audit        = new AuditService(db)

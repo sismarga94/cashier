@@ -2,7 +2,6 @@
 // SyncLogRepository — CRUD for sync_logs table
 // ============================================================
 import { BaseRepository } from './BaseRepository'
-import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 
 export type SyncLogStatus = 'running' | 'success' | 'failed' | 'partial'
 
@@ -20,10 +19,6 @@ export interface SyncLog {
 
 export class SyncLogRepository extends BaseRepository<SyncLog> {
   protected readonly tableName = 'sync_logs'
-
-  constructor(db: IDatabaseAdapter) {
-    super(db)
-  }
 
   protected mapRow(row: Record<string, unknown>): SyncLog {
     return {

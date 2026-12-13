@@ -470,6 +470,3 @@ function extractSetPairs(sql: string): Array<{ col: string; isParam: boolean; li
   return pairs
 }
 
-function extractSetColumns(sql: string): string[] {
-  return extractSetPairs(sql).filter(p => p.isParam).map(p => p.col)
-}

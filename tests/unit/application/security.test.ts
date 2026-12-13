@@ -4,10 +4,9 @@
 // duplicate username prevention, permission guards, audit integrity,
 // and input boundary conditions.
 // ============================================================
-import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { InMemoryAdapter } from '~/tests/utils/InMemoryAdapter'
 import { UserRepository } from '~/infrastructure/repositories/UserRepository'
-import { RoleRepository } from '~/infrastructure/repositories/RoleRepository'
 import { AuditService } from '~/application/services/AuditService'
 import { AuthService } from '~/application/services/AuthService'
 import { UserService } from '~/application/services/UserService'

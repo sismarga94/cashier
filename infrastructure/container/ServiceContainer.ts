@@ -7,7 +7,6 @@ import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 
 type Constructor<T> = new (...args: never[]) => T
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ServiceFactory<T> = () => T | Promise<T>
 
 interface ServiceEntry<T> {

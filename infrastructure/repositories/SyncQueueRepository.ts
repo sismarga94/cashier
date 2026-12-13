@@ -2,15 +2,10 @@
 // SyncQueueRepository — CRUD for sync_queue table
 // ============================================================
 import { BaseRepository } from './BaseRepository'
-import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 import type { SyncQueueItem, SyncStatus } from '~/domain/entities/Order'
 
 export class SyncQueueRepository extends BaseRepository<SyncQueueItem> {
   protected readonly tableName = 'sync_queue'
-
-  constructor(db: IDatabaseAdapter) {
-    super(db)
-  }
 
   protected mapRow(row: Record<string, unknown>): SyncQueueItem {
     return {

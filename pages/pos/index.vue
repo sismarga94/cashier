@@ -332,7 +332,8 @@
       :style="{ width: '340px' }"
       modal
     >
-      <div v-html="receiptHtml" class="receipt-preview" />
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <div class="receipt-preview" v-html="receiptHtml" />
       <template #footer>
         <Button label="Close" text @click="onCloseReceipt" />
         <Button label="Print" icon="pi pi-print" @click="doPrint" />
@@ -352,7 +353,6 @@ import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
 import { useConfirm } from 'primevue/useconfirm'
 import { usePos } from '~/composables/usePos'
-import type { Product } from '~/domain/entities/Inventory'
 
 defineOptions({ name: 'PosPage' })
 definePageMeta({ middleware: 'auth', layout: 'cashier' })
@@ -368,6 +368,7 @@ const {
   showNewOrderDialog, orderTypeForm,
   initialize, selectCategory,
   openNewOrderDialog, startNewOrder,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   addToCart, changeItemQty, removeFromCart,
   openPayment, processCashPayment, initiateQrisPayment, confirmQrisPayment,
   getReceiptHtml, clearOrder,

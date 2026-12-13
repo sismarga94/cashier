@@ -123,7 +123,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
@@ -191,7 +191,7 @@ function openEdit(store: Store) {
 }
 
 function resetForm() { editingStore.value = null }
-function clearErrors() { Object.keys(formErrors).forEach(k => delete formErrors[k]) }
+function clearErrors() { Object.keys(formErrors).forEach(k => { formErrors[k] = '' }) }
 
 async function submitForm() {
   clearErrors()

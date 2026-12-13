@@ -279,14 +279,14 @@ const formErrors = reactive<Record<string, string>>({})
 function openCreate() {
   editingUser.value = null
   Object.assign(form, { fullname: '', username: '', email: '', roleId: '', password: '' })
-  Object.keys(formErrors).forEach(k => delete formErrors[k])
+  Object.keys(formErrors).forEach(k => { formErrors[k] = '' })
   showForm.value = true
 }
 
 function openEdit(user: User) {
   editingUser.value = user
   Object.assign(form, { fullname: user.fullname, username: user.username, email: user.email, roleId: user.roleId, password: '' })
-  Object.keys(formErrors).forEach(k => delete formErrors[k])
+  Object.keys(formErrors).forEach(k => { formErrors[k] = '' })
   showForm.value = true
 }
 
@@ -295,7 +295,7 @@ function resetForm() {
 }
 
 async function submitForm() {
-  Object.keys(formErrors).forEach(k => delete formErrors[k])
+  Object.keys(formErrors).forEach(k => { formErrors[k] = '' })
   isSaving.value = true
   try {
     if (editingUser.value) {

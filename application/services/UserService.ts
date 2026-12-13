@@ -3,7 +3,6 @@
 // All user management business logic lives here.
 // Vue components never touch repositories directly.
 // ============================================================
-import { v4 as uuidv4 } from 'uuid'
 import type { UserRepository } from '~/infrastructure/repositories/UserRepository'
 import type { AuthService } from './AuthService'
 import type { AuditService } from './AuditService'

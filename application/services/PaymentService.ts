@@ -10,7 +10,7 @@
 // Flow (QRIS):
 //   initiateQrisPayment() → show QR → confirmQrisPayment() → complete order → deduct stock
 // ============================================================
-import type { IDatabaseAdapter, IQrisPaymentAdapter } from '~/domain/interfaces/index'
+import type { IDatabaseAdapter, IQrisPaymentAdapter, PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 import type { OrderRepository } from '~/infrastructure/repositories/OrderRepository'
 import type { OrderItemRepository } from '~/infrastructure/repositories/OrderItemRepository'
 import type { PaymentRepository } from '~/infrastructure/repositories/PaymentRepository'
@@ -20,7 +20,6 @@ import type { OrderService } from './OrderService'
 import type { AuditService } from './AuditService'
 import type { Payment, Order } from '~/domain/entities/Order'
 import type { ProcessCashPaymentDto, InitiateQrisPaymentDto, ConfirmQrisPaymentDto } from '~/application/dto/index'
-import type { PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 import { NotFoundError, ValidationError, BusinessRuleError } from '~/domain/errors/DomainErrors'
 import { calculateChange, validateQrisNotExpired } from '~/domain/rules/businessRules'
 
@@ -171,7 +170,7 @@ export class PaymentService {
     return { payment: confirmedPayment, order: updatedOrder! }
   }
 
-  async cancelQrisPayment(paymentId: string, cancelledBy: string): Promise<void> {
+  async cancelQrisPayment(paymentId: string, _cancelledBy: string): Promise<void> {
     const payment = await this.paymentRepo.findById(paymentId)
     if (!payment) throw new NotFoundError('Payment', paymentId)
 
@@ -217,7 +216,6 @@ export class PaymentService {
       const newStock = Math.max(0, product.stock - item.quantity)
       await this.productRepo.updateStock(item.productId, newStock)
 
-      const { v4: uuidv4 } = await import('uuid')
       await this.stockMovRepo.save({
         storeId,
         productId:    item.productId,

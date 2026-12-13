@@ -4,13 +4,12 @@
 // Every stock change must go through this service — never
 // update products.stock directly from outside this service.
 // ============================================================
-import type { IDatabaseAdapter } from '~/domain/interfaces/index'
+import type { IDatabaseAdapter, PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 import type { ProductRepository } from '~/infrastructure/repositories/ProductRepository'
 import type { StockMovementRepository } from '~/infrastructure/repositories/StockMovementRepository'
 import type { AuditService } from './AuditService'
 import type { StockMovement } from '~/domain/entities/Inventory'
 import type { StockMovementDto } from '~/application/dto/index'
-import type { PaginationParams, PaginatedResult } from '~/domain/interfaces/index'
 import { NotFoundError, ValidationError } from '~/domain/errors/DomainErrors'
 
 export class StockService {

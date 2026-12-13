@@ -1,13 +1,12 @@
 // ============================================================
 // SQLite Database Adapter (Android / Capacitor)
 // ============================================================
-import { CapacitorSQLite, SQLiteConnection, SQLiteDBConnection } from '@capacitor-community/sqlite'
+import { CapacitorSQLite, SQLiteConnection, type SQLiteDBConnection } from '@capacitor-community/sqlite'
 import type { IDatabaseAdapter, IQueryResult, ITransaction } from '~/domain/interfaces/index'
 import { DatabaseError } from '~/domain/errors/DomainErrors'
 
 const DB_NAME = 'restaurant_pos'
 const DB_ENCRYPTION = 'no-encryption'
-const DB_MODE = 'no-encryption'
 
 export class SqliteAdapter implements IDatabaseAdapter {
   private sqlite: SQLiteConnection

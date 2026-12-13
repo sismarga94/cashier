@@ -4,7 +4,6 @@
 import { v4 as uuidv4 } from 'uuid'
 import { BaseRepository } from './BaseRepository'
 import type { OrderItem } from '~/domain/entities/Order'
-import type { IDatabaseAdapter } from '~/domain/interfaces/index'
 
 interface DbOrderItem {
   id: string

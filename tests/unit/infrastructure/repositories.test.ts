@@ -171,8 +171,6 @@ describe('UserRepository', () => {
   it('softDelete() sets deleted_at', async () => {
     db.seed('users', makeUser())
     await repo.softDelete('user-1')
-    // User should not appear in findAll (soft-deleted)
-    const users = await repo.findAll()
     // InMemoryAdapter doesn't filter deleted_at — just verify the field was set
     const raw = db.dump('users').find(r => r['id'] === 'user-1')
     expect(raw?.['deleted_at']).toBeTruthy()

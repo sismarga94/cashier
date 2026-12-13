@@ -81,7 +81,7 @@
           accept=".json"
           style="display:none"
           @change="handleImport"
-        />
+        >
       </div>
 
       <div v-if="lastBackupAt" class="backup-info">

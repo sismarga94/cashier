@@ -83,7 +83,7 @@
             >
               {{ data.stock }}
             </span>
-            <span class="stock-min" v-if="data.minimumStock > 0"> / min {{ data.minimumStock }}</span>
+            <span v-if="data.minimumStock > 0" class="stock-min"> / min {{ data.minimumStock }}</span>
           </template>
         </Column>
 
@@ -359,7 +359,7 @@ function openEdit(p: Product) {
 }
 
 function resetForm() { editingProduct.value = null }
-function clearErrors() { Object.keys(formErrors).forEach(k => delete formErrors[k]) }
+function clearErrors() { Object.keys(formErrors).forEach(k => { formErrors[k] = '' }) }
 
 async function submitForm() {
   clearErrors()

@@ -62,7 +62,7 @@ export class SyncService {
     entityId: string,
     action: 'create' | 'update' | 'delete',
     payload: unknown,
-    userId?: string,
+    _userId?: string,
   ): Promise<void> {
     const idempotencyKey = `${entity}:${entityId}:${action}:${new Date().toISOString().slice(0, 19)}`
 
