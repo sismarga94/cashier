@@ -15,9 +15,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "cap:sync": "npx cap sync",
-    "cap:android": "npx cap open android",
-    "cap:build:android": "nuxt generate && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "cap:sync": "cap sync",
+    "cap:android": "cap open android",
+    "cap:build:android": "nuxt generate && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor-community/sqlite": "^6.0.2",
@@ -40,6 +40,7 @@
     "vue-router": "^4.4.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
     "@nuxt/eslint": "^0.7.3",
     "@nuxt/test-utils": "^3.23.0",
     "@types/uuid": "^10.0.0",

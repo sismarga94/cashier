@@ -61,7 +61,7 @@ jobs:
 
       # 9. Capacitor sync — copies .output/public into android/app/src/main/assets/public
       - name: Sync Capacitor
-        run: npx cap sync android
+        run: ./node_modules/.bin/cap sync android
 
       # 10. Make gradlew executable (git may strip the execute bit)
       - name: Set Gradle wrapper permissions
